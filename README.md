@@ -26,7 +26,7 @@ A rebuild of an older WordPress site as a static, fast, dependency-light
 production site, with a lead capture form and a private admin dashboard.
 
 - **Homepage:** services, project gallery, team and contact details
-- **Quote form:** a quick two-step enquiry
+- **Quote form:** two steps, with spam protection and rate limiting
 - **Admin dashboard:** private area for managing enquiries
 - **No framework:** Vite is the only npm dependency, and only at build time
 
@@ -35,7 +35,12 @@ production site, with a lead capture form and a private admin dashboard.
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"primaryColor": "#2a2a2a", "primaryTextColor": "#f2f2f2", "primaryBorderColor": "#c8a96e", "lineColor": "#c8a96e", "edgeLabelBackground": "#1a1a1a", "tertiaryTextColor": "#f2f2f2"}}}%%
 flowchart LR
-    V([Visitor]) --> Q[Quote form] --> S[Server] --> D[(Database)] --> T([Our team])
+    V([Visitor]) --> Q[Quote form]
+    Q --> S[submit-quote function]
+    S --> D[(Supabase)]
+    A([Admin]) --> I[Netlify Identity login]
+    I --> L[leads function]
+    L <--> D
 ```
 
 Enquiries are handled server side, so the browser never talks to the database.
@@ -45,7 +50,7 @@ Enquiries are handled server side, so the browser never talks to the database.
 | Part | Used for |
 | --- | --- |
 | Vite, vanilla JS, CSS custom properties | Static front end |
-| Netlify | Hosting, functions and forms |
+| Netlify | Hosting, functions, forms and admin login |
 | Supabase (PostgreSQL) | Lead storage |
 | Zoho | Email |
 
@@ -74,8 +79,20 @@ Copy `.env.example` to `.env` and fill in your own values.
 
 ## Security
 
-Customer enquiries are private and only available to authorised staff. To report
-a security concern, email
+- **No database credentials in the browser.** All Supabase access goes through
+  the Netlify Functions.
+- **Row Level Security** blocks public access to customer enquiries at the
+  database level.
+- **Verified admin access.** Sessions are checked inside the function, not only
+  in the UI, with an email allowlist on top of the login.
+- **Protected public form** with a honeypot field, server-side validation,
+  request size limits and rate limiting.
+- **Escaped output.** Enquiry data is escaped before it is rendered in the
+  dashboard.
+- **Hardened responses.** Security headers are set site-wide, and the dashboard
+  is never cached or indexed.
+
+To report a security concern, email
 [info@technicalbrickwork.co.uk](mailto:info@technicalbrickwork.co.uk).
 
 <details>
