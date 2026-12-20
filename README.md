@@ -134,14 +134,6 @@ terms.html            Website terms
 
 </details>
 
-<details>
-<summary><b>Database</b></summary>
-
-PostgreSQL table `quotes`: `id`, `created_at`, `name`, `phone`, `email`,
-`postcode`, `contact_method`, `service`, `message`, `status`.
-
-</details>
-
 ## Deployment
 
 Netlify deploys continuously from GitHub. Every push to `main` rebuilds and
