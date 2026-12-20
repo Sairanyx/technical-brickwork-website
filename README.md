@@ -6,7 +6,7 @@
 
 [![Website status](https://img.shields.io/website?url=https%3A%2F%2Ftechnicalbrickwork.co.uk&style=flat-square&label=website&labelColor=1a1a1a&up_message=live&up_color=c8a96e&down_message=offline&down_color=686868)](https://technicalbrickwork.co.uk)
 [![Last commit](https://img.shields.io/github/last-commit/Sairanyx/technical-brickwork-website?style=flat-square&labelColor=1a1a1a&color=c8a96e)](https://github.com/Sairanyx/technical-brickwork-website/commits/main)
-![Built for Harrow, London](https://img.shields.io/badge/built_for-Harrow%2C_London-c8a96e?style=flat-square&labelColor=1a1a1a)
+![Built for Technical Brickwork](https://img.shields.io/badge/built_for-Technical_Brickwork-c8a96e?style=flat-square&labelColor=1a1a1a)
 
 ![Vite](https://img.shields.io/badge/Vite-1a1a1a?style=flat-square&logo=vite&logoColor=c8a96e)
 ![JavaScript](https://img.shields.io/badge/Vanilla_JS-1a1a1a?style=flat-square&logo=javascript&logoColor=c8a96e)
