@@ -1,19 +1,85 @@
-# Technical Brickwork
+<div align="center">
 
-Website for Technical Brickwork Ltd, a specialist bricklaying and masonry
-company in Harrow, London.
+<a href="https://technicalbrickwork.co.uk"><img src=".github/assets/banner.jpg" alt="Technical Brickwork: Built to Last. Brick by Brick." width="100%"></a>
 
-**Live:** [technicalbrickwork.co.uk](https://technicalbrickwork.co.uk)
+<br><br>
+
+[![Website status](https://img.shields.io/website?url=https%3A%2F%2Ftechnicalbrickwork.co.uk&style=flat-square&label=website&labelColor=1a1a1a&up_message=live&up_color=c8a96e&down_message=offline&down_color=686868)](https://technicalbrickwork.co.uk)
+[![Last commit](https://img.shields.io/github/last-commit/Sairanyx/technical-brickwork-website?style=flat-square&labelColor=1a1a1a&color=c8a96e)](https://github.com/Sairanyx/technical-brickwork-website/commits/main)
+![Built for Harrow, London](https://img.shields.io/badge/built_for-Harrow%2C_London-c8a96e?style=flat-square&labelColor=1a1a1a)
+
+![Vite](https://img.shields.io/badge/Vite-1a1a1a?style=flat-square&logo=vite&logoColor=c8a96e)
+![JavaScript](https://img.shields.io/badge/Vanilla_JS-1a1a1a?style=flat-square&logo=javascript&logoColor=c8a96e)
+![CSS](https://img.shields.io/badge/CSS-1a1a1a?style=flat-square&logo=css&logoColor=c8a96e)
+![Netlify](https://img.shields.io/badge/Netlify-1a1a1a?style=flat-square&logo=netlify&logoColor=c8a96e)
+![Supabase](https://img.shields.io/badge/Supabase-1a1a1a?style=flat-square&logo=supabase&logoColor=c8a96e)
+
+**Website for Technical Brickwork Ltd, a family-run bricklaying and masonry company in Harrow, London.**
+
+[Visit the site](https://technicalbrickwork.co.uk) · [Get a quote](https://technicalbrickwork.co.uk/quote) · [Run it locally](#running-locally) · [Security](#security)
+
+</div>
+
+## Overview
 
 A rebuild of an older WordPress site as a static, fast, dependency-light
-production site with a lead capture form and an admin dashboard.
+production site, with a lead capture form and a private admin dashboard.
+
+- **Homepage:** services, project gallery, team and contact details
+- **Quote form:** a quick two-step enquiry
+- **Admin dashboard:** private area for managing enquiries
+- **No framework:** Vite is the only npm dependency, and only at build time
+
+## How it works
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#2a2a2a", "primaryTextColor": "#f2f2f2", "primaryBorderColor": "#c8a96e", "lineColor": "#c8a96e", "edgeLabelBackground": "#1a1a1a", "tertiaryTextColor": "#f2f2f2"}}}%%
+flowchart LR
+    V([Visitor]) --> Q[Quote form] --> S[Server] --> D[(Database)] --> T([Our team])
+```
+
+Enquiries are handled server side, so the browser never talks to the database.
 
 ## Stack
 
-Vite, vanilla JS, CSS custom properties. Hosted on Netlify with serverless
-functions. Supabase for lead storage, Zoho for email.
+| Part | Used for |
+| --- | --- |
+| Vite, vanilla JS, CSS custom properties | Static front end |
+| Netlify | Hosting, functions and forms |
+| Supabase (PostgreSQL) | Lead storage |
+| Zoho | Email |
 
-## Structure
+### Colours
+
+Design tokens are defined at the top of `src/style.css`.
+
+| | Token | Value |
+| :---: | --- | --- |
+| ![](https://img.shields.io/badge/-%20-c8a96e?style=flat-square) | `--accent` | `#c8a96e` |
+| ![](https://img.shields.io/badge/-%20-1a1a1a?style=flat-square) | `--bg-base` | `#1a1a1a` |
+| ![](https://img.shields.io/badge/-%20-2a2a2a?style=flat-square) | `--bg-surface` | `#2a2a2a` |
+| ![](https://img.shields.io/badge/-%20-b0b0b0?style=flat-square) | `--text-secondary` | `#b0b0b0` |
+| ![](https://img.shields.io/badge/-%20-f2f2f2?style=flat-square) | `--text-primary` | `#f2f2f2` |
+
+## Running locally
+
+```bash
+npm install
+npx netlify dev
+```
+
+Use `netlify dev` rather than `npm run dev`, so the functions run too.
+
+Copy `.env.example` to `.env` and fill in your own values.
+
+## Security
+
+Customer enquiries are private and only available to authorised staff. To report
+a security concern, email
+[info@technicalbrickwork.co.uk](mailto:info@technicalbrickwork.co.uk).
+
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 public/images/        Site images
@@ -26,8 +92,8 @@ src/
   legal.css           Legal page styles
   components/         Nav, animations, footer, page transitions
 netlify/functions/
-  submit-quote.js     Accepts form submissions (public, write only)
-  leads.js            Reads and updates leads (requires login)
+  submit-quote.js     Accepts form submissions
+  leads.js            Reads and updates leads
 index.html            Homepage
 quote.html            Quote form
 admin.html            Admin dashboard
@@ -36,51 +102,12 @@ cookies.html          Cookie policy
 terms.html            Website terms
 ```
 
-## Running locally
-
-```bash
-npm install
-npx netlify dev
-```
-
-Use `netlify dev`, not `npm run dev`. Plain Vite does not run the functions, so
-the quote form and admin dashboard will not work.
-
-## Environment variables
-
-```
-SUPABASE_URL=your_supabase_url
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_secret_key
-```
-
-Set these in Netlify under Environment variables, marking the secret key as a
-secret value. Do not add a `VITE_` prefix: that would expose them to every
-visitor's browser.
-
-## Security
-
-No database credentials reach the browser. All Supabase access goes through the
-Netlify Functions, which hold a secret key server side.
-
-Row Level Security is enabled on the `quotes` table with no policies granting
-access to the `anon` role, so a public key cannot read or write it. Reading and
-updating leads requires a Netlify Identity session, verified inside the function
-rather than only in the UI.
-
-Lead data is escaped before rendering in the admin dashboard, since it comes
-from a public form. The quote form has a honeypot field and server side
-validation. Security headers are set in `netlify.toml`, and `/admin` is excluded
-from search engines.
-
-## Database
-
-PostgreSQL `quotes` table: id, created_at, name, phone, email, postcode,
-contact_method, service, message, status.
+</details>
 
 ## Deployment
 
-Netlify, continuous deployment from GitHub. Every push to `main` rebuilds and
-deploys.
+Netlify deploys continuously from GitHub. Every push to `main` rebuilds and
+publishes the site.
 
 ## Built by
 
