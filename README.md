@@ -6,7 +6,6 @@
 
 [![Website status](https://img.shields.io/website?url=https%3A%2F%2Ftechnicalbrickwork.co.uk&style=flat-square&label=website&labelColor=1a1a1a&up_message=live&up_color=c8a96e&down_message=offline&down_color=686868)](https://technicalbrickwork.co.uk)
 [![Last commit](https://img.shields.io/github/last-commit/Sairanyx/technical-brickwork-website?style=flat-square&labelColor=1a1a1a&color=c8a96e)](https://github.com/Sairanyx/technical-brickwork-website/commits/main)
-[![Google: ranked first](https://img.shields.io/badge/Google-ranked_%231-c8a96e?style=flat-square&labelColor=1a1a1a&logo=google&logoColor=c8a96e)](#seo)
 ![Built for Technical Brickwork](https://img.shields.io/badge/built_for-Technical_Brickwork-c8a96e?style=flat-square&labelColor=1a1a1a)
 
 ![Vite](https://img.shields.io/badge/Vite-1a1a1a?style=flat-square&logo=vite&logoColor=c8a96e)
@@ -29,7 +28,7 @@ production site, with a lead capture form and a private admin dashboard.
 - **Homepage:** services, project gallery, team and contact details
 - **Quote form:** two steps, with spam protection and rate limiting
 - **Admin dashboard:** private area for managing enquiries
-- **Found on Google:** ranked first, with SEO built in from the start
+- **SEO:** built in from the start
 - **No framework:** Vite is the only npm dependency, and only at build time
 
 ## How it works
@@ -81,7 +80,7 @@ Copy `.env.example` to `.env` and fill in your own values.
 
 ## SEO
 
-**Ranked #1 on Google.** The groundwork behind it:
+Built to be found in local search:
 
 - **Structured data:** `LocalBusiness` schema with location, opening hours and
   service area
