@@ -145,3 +145,7 @@ publishes the site.
 
 B.Eng. ICT student (Data Engineering and AI), Turku University of Applied
 Sciences. R&D Student Assistant, AIS Lab.
+
+---
+
+Part of my portfolio. More projects and my studies: [journey-to-ai-robotics](https://github.com/Sairanyx/journey-to-ai-robotics)
